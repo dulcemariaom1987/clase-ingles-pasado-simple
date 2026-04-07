@@ -1,0 +1,1070 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--ink2:#3d3d5c;--ink3:#6b6b8a;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold3:#f5e6b8;
+  --slate:#f4f4f8;--white:#ffffff;
+  --green:#2d6a4f;--green-bg:#d8f3dc;
+  --red:#9b2335;--red-bg:#fde8eb;
+  --blue:#1a3a6b;--blue-bg:#dbeafe;
+  --border:#e0e0ee;
+  --radius:10px;--radius-lg:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:#f7f7fb;color:var(--ink);min-height:100vh}
+
+.app-shell{display:flex;flex-direction:column;min-height:100vh}
+
+/* SIDEBAR NAV */
+.sidebar{
+  background:var(--ink);
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  border-bottom:3px solid var(--gold);
+}
+.sidebar-brand{
+  padding:1.4rem 1.5rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.brand-tag{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+.brand-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:#fff;line-height:1.2}
+.brand-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:3px}
+
+.nav-list{display:flex;flex-direction:row;overflow-x:auto;padding:0.4rem 0.8rem;gap:4px;scrollbar-width:none}
+.nav-list::-webkit-scrollbar{display:none}
+.nav-item{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:8px;cursor:pointer;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.55);
+  white-space:nowrap;border:none;background:none;font-family:'DM Sans',sans-serif;
+  transition:all 0.18s;flex-shrink:0;
+}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,0.07)}
+.nav-item.active{background:var(--gold);color:var(--ink);font-weight:600}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0.5;flex-shrink:0}
+.nav-item.active .nav-dot{opacity:1}
+
+/* MAIN */
+.main{flex:1;padding:1.5rem 1rem;max-width:820px;margin:0 auto;width:100%}
+
+/* PAGE */
+.page{display:none}
+.page.active{display:block}
+
+/* SECTION HEADER */
+.sec-eyebrow{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+.sec-title{font-family:'DM Serif Display',serif;font-size:1.7rem;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.sec-desc{font-size:0.88rem;color:var(--ink3);line-height:1.65;margin-bottom:1.4rem}
+.time-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gold3);color:#7a5c0a;font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;margin-bottom:1rem}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.3rem 1.4rem;margin-bottom:1.2rem}
+.card-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--ink);margin-bottom:0.7rem}
+.card-subtitle{font-size:0.8rem;color:var(--ink3);margin-top:-0.5rem;margin-bottom:0.8rem}
+
+/* ACCENT CARDS */
+.card-accent-gold{border-left:4px solid var(--gold);border-radius:0 var(--radius-lg) var(--radius-lg) 0;background:linear-gradient(to right,#fffdf4,#fff)}
+.card-accent-blue{border-left:4px solid #378ADD;border-radius:0 var(--radius-lg) var(--radius-lg) 0;background:linear-gradient(to right,#f0f6ff,#fff)}
+.card-accent-green{border-left:4px solid #3B6D11;border-radius:0 var(--radius-lg) var(--radius-lg) 0;background:linear-gradient(to right,#f0faf4,#fff)}
+
+/* GRAMMAR TABLE */
+.gram-table{width:100%;border-collapse:collapse;font-size:0.85rem;margin:0.6rem 0}
+.gram-table th{background:var(--ink);color:#fff;padding:9px 13px;text-align:left;font-weight:500;font-size:0.8rem}
+.gram-table th:first-child{border-radius:8px 0 0 0}
+.gram-table th:last-child{border-radius:0 8px 0 0}
+.gram-table td{padding:9px 13px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top}
+.gram-table tr:last-child td{border-bottom:none}
+.gram-table tr:nth-child(even) td{background:#fafafa}
+.gram-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;margin:2px 2px 2px 0}
+.tag-reg{background:#d8f3dc;color:#1b4332}
+.tag-irr{background:#fde8eb;color:#7f1d1d}
+.tag-use{background:var(--blue-bg);color:var(--blue)}
+.en{color:var(--blue);font-weight:500;font-style:italic}
+.es{color:var(--ink3);font-size:0.8rem}
+
+/* RULE BOX */
+.rule-box{background:var(--slate);border-radius:var(--radius);padding:1rem 1.2rem;margin:0.8rem 0}
+.rule-formula{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--ink);margin-bottom:6px}
+.rule-detail{font-size:0.83rem;color:var(--ink3);line-height:1.6}
+
+/* IRREG TABLE */
+.irreg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:0.8rem}
+.irreg-item{background:var(--slate);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px}
+.irreg-base{font-size:0.82rem;color:var(--ink3);margin-bottom:2px}
+.irreg-forms{font-size:0.9rem;font-weight:600;color:var(--ink)}
+.irreg-forms span{color:var(--red);margin-left:6px}
+.irreg-tr{font-size:0.78rem;color:var(--ink3);margin-top:2px}
+
+/* AUDIO PLAYER */
+.audio-wrap{background:var(--ink);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin:1rem 0}
+.audio-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.6rem}
+.audio-transcript{background:rgba(255,255,255,0.05);border-radius:var(--radius);padding:0.9rem 1rem;font-size:0.83rem;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:1rem;display:none}
+.audio-transcript strong{color:var(--gold2)}
+.audio-controls{display:flex;align-items:center;gap:12px}
+.play-btn{width:42px;height:42px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--ink);font-weight:700;transition:transform 0.15s,opacity 0.15s;flex-shrink:0}
+.play-btn:hover{transform:scale(1.08)}
+.audio-meta{flex:1;min-width:0}
+.audio-name{font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:5px}
+.prog-track{height:4px;background:rgba(255,255,255,0.15);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog-fill{height:100%;background:var(--gold);border-radius:4px;width:0%;transition:width 0.4s linear}
+.audio-time{font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px}
+.speed-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.transcript-toggle{background:none;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);font-size:11px;padding:5px 12px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:10px;transition:all 0.15s}
+.transcript-toggle:hover{background:rgba(255,255,255,0.08);color:#fff}
+
+/* EXERCISES */
+.ex-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:0.8rem}
+.ex-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.ex-q{font-size:0.88rem;color:var(--ink);margin-bottom:10px;line-height:1.55}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;gap:9px;background:var(--slate);border:1px solid var(--border);border-radius:8px;padding:9px 13px;cursor:pointer;font-size:0.84rem;color:var(--ink2);text-align:left;font-family:'DM Sans',sans-serif;transition:all 0.18s}
+.opt:hover{border-color:var(--gold);background:#fffdf4}
+.opt.correct{background:var(--green-bg);border-color:#2d6a4f;color:#1b4332;pointer-events:none}
+.opt.wrong{background:var(--red-bg);border-color:#9b2335;color:#7f1d1d;pointer-events:none}
+.opt-letter{width:22px;height:22px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--ink3)}
+.opt.correct .opt-letter{background:#2d6a4f;color:#fff}
+.opt.wrong .opt-letter{background:#9b2335;color:#fff}
+.fb{font-size:0.8rem;padding:7px 11px;border-radius:8px;margin-top:7px;display:none}
+.fb.show{display:block}
+.fb-ok{background:var(--green-bg);color:#1b4332}
+.fb-no{background:var(--red-bg);color:#7f1d1d}
+
+/* BLANK INPUT */
+.blank{border:none;border-bottom:2px solid var(--gold);background:transparent;color:var(--blue);font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;padding:2px 5px;width:110px;text-align:center;outline:none}
+.blank:focus{border-bottom-color:var(--ink)}
+
+/* READING TEXT */
+.reading-body{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;font-size:0.9rem;line-height:1.85;color:var(--ink2);margin:0.8rem 0}
+.reading-body p{margin-bottom:0.9rem}
+.reading-body p:last-child{margin-bottom:0}
+.reading-body strong{color:var(--ink);font-weight:600}
+.par-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:700;margin-right:7px;flex-shrink:0;vertical-align:middle}
+
+/* WRITING */
+.writing-prompt{background:linear-gradient(to right,#fffdf4,#fefce8);border:1px solid #d4af37;border-radius:var(--radius);padding:0.9rem 1.1rem;font-size:0.88rem;color:#5c4200;margin:0.6rem 0 0.8rem;line-height:1.6}
+.writing-prompt .eng{font-style:italic;font-weight:600;color:#7a5c0a}
+textarea{width:100%;min-height:80px;background:var(--slate);border:1px solid var(--border);border-radius:var(--radius);padding:10px 13px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:0.87rem;line-height:1.6;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold)}
+
+/* REVEAL */
+.reveal-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border);color:var(--ink3);font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;padding:5px 13px;border-radius:20px;cursor:pointer;margin-top:8px;transition:all 0.15s}
+.reveal-btn:hover{border-color:var(--gold);color:var(--ink)}
+.reveal-content{display:none;background:var(--green-bg);border:1px solid #95d5a8;border-radius:var(--radius);padding:9px 13px;margin-top:8px;font-size:0.84rem;color:#1b4332;line-height:1.6}
+.reveal-content.show{display:block}
+
+/* SENTENCE BUILDER */
+.word-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--slate);border:1px solid var(--border);color:var(--ink2);font-size:0.82rem;font-weight:600;padding:5px 13px;border-radius:20px;cursor:pointer;transition:all 0.15s;user-select:none;font-family:'DM Sans',sans-serif}
+.chip:hover{border-color:var(--gold);background:#fffdf4}
+.chip.used{opacity:0.28;pointer-events:none;text-decoration:line-through}
+.build-area{min-height:38px;background:var(--slate);border:1.5px dashed var(--border);border-radius:var(--radius);padding:7px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;cursor:pointer;margin:6px 0}
+.built-w{background:var(--gold3);border:1px solid var(--gold);border-radius:6px;padding:3px 9px;font-size:0.83rem;font-weight:600;color:#7a5c0a}
+
+/* PROGRESS */
+.prog-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.prog-label{font-size:11px;color:var(--ink3);font-weight:500}
+.prog-pct{font-size:11px;font-weight:700;color:var(--gold)}
+.prog-bar{height:5px;background:var(--border);border-radius:5px;overflow:hidden}
+.prog-inner{height:100%;background:linear-gradient(to right,var(--gold),#a07800);border-radius:5px;transition:width 0.5s}
+
+/* HERO */
+.hero{background:var(--ink);border-radius:var(--radius-lg);padding:2rem 2rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-40px;right:-40px;width:200px;height:200px;border-radius:50%;border:40px solid rgba(201,168,76,0.08)}
+.hero-eyebrow{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,4vw,2.2rem);color:#fff;line-height:1.15;margin-bottom:8px}
+.hero-title em{color:var(--gold2);font-style:normal}
+.hero-desc{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.6;max-width:500px;margin-bottom:1.2rem}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hero-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);font-size:11px;font-weight:500;padding:5px 13px;border-radius:20px}
+.hero-pill strong{color:#fff}
+
+/* TIMELINE */
+.timeline{border-left:2px solid var(--border);padding-left:1.5rem;margin-left:0.4rem}
+.tl-item{position:relative;margin-bottom:1.1rem}
+.tl-item::before{content:'';position:absolute;left:-1.82rem;top:3px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--white)}
+.tl-min{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.tl-text{font-size:0.84rem;color:var(--ink2);line-height:1.5}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:3px 9px;border-radius:10px;margin-right:5px;margin-bottom:4px}
+.badge-b1{background:var(--blue-bg);color:var(--blue)}
+.badge-adv{background:#f3e8ff;color:#581c87}
+.badge-all{background:var(--green-bg);color:#1b4332}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:1.2rem 0}
+
+/* NAV FOOTER */
+.page-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.nav-action{display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border:none;padding:10px 20px;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:opacity 0.15s}
+.nav-action:hover{opacity:0.85}
+.nav-action.secondary{background:var(--white);color:var(--ink);border:1px solid var(--border)}
+.nav-action.secondary:hover{border-color:var(--ink);opacity:1}
+
+/* TAREA */
+.tarea-banner{background:linear-gradient(135deg,var(--ink),#2d2d50);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;text-align:center}
+.tarea-icon{font-size:2rem;margin-bottom:0.5rem}
+.tarea-h{font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff;margin-bottom:0.4rem}
+.tarea-s{font-size:0.82rem;color:rgba(255,255,255,0.5)}
+
+/* RESPONSIVE */
+@media(max-width:520px){
+  .irreg-grid{grid-template-columns:1fr 1fr}
+  .hero-title{font-size:1.4rem}
+  .gram-table{font-size:0.78rem}
+  .gram-table td,.gram-table th{padding:7px 9px}
+}
+</style>
+
+<div class="app-shell">
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-tag">Inglés B1–B2 · Base Sólida</div>
+      <div class="brand-title">Past Simple<br><em style="font-style:italic;color:rgba(255,255,255,0.5);font-size:0.9rem">Regular & Irregular</em></div>
+    </div>
+    <nav class="nav-list" id="mainNav">
+      <button class="nav-item active" onclick="gotoPage('intro')" id="nav-intro"><span class="nav-dot"></span>Inicio</button>
+      <button class="nav-item" onclick="gotoPage('gram')" id="nav-gram"><span class="nav-dot"></span>Gramática</button>
+      <button class="nav-item" onclick="gotoPage('irreg')" id="nav-irreg"><span class="nav-dot"></span>Irregulares</button>
+      <button class="nav-item" onclick="gotoPage('listen')" id="nav-listen"><span class="nav-dot"></span>Listening</button>
+      <button class="nav-item" onclick="gotoPage('reading')" id="nav-reading"><span class="nav-dot"></span>Reading</button>
+      <button class="nav-item" onclick="gotoPage('writing')" id="nav-writing"><span class="nav-dot"></span>Writing</button>
+      <button class="nav-item" onclick="gotoPage('tarea')" id="nav-tarea"><span class="nav-dot"></span>Tarea</button>
+    </nav>
+  </div>
+
+  <main class="main">
+
+    <!-- ===== INTRO ===== -->
+    <div class="page active" id="page-intro">
+      <div class="hero">
+        <div class="hero-eyebrow">Clase 01 · Tiempos verbales</div>
+        <div class="hero-title">El <em>Pasado Simple</em> en inglés</div>
+        <div class="hero-desc">Construye una base sólida doméstica de gramática para que el ramo B1–B2 no te tome por sorpresa. Hoy dominarás el tiempo más usado en inglés.</div>
+        <div class="hero-pills">
+          <span class="hero-pill"><strong>60 min</strong> · 1 sesión</span>
+          <span class="hero-pill">Nivel <strong>A2 → B1</strong></span>
+          <span class="hero-pill">Listening · Reading · Writing</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">¿Por qué el Past Simple primero?</div>
+        <p style="font-size:0.87rem;color:var(--ink3);line-height:1.65;margin-bottom:0.8rem">El Past Simple es el tiempo verbal más frecuente en textos académicos, conversaciones cotidianas y exámenes B1–B2. Dominarlo te dará confianza inmediata en todas las habilidades del ramo.</p>
+        <div class="card card-accent-gold" style="margin-bottom:0;padding:0.9rem 1.1rem">
+          <div style="font-size:0.83rem;color:#5c4200;line-height:1.6"><strong style="color:#7a5c0a">Meta de hoy:</strong> entender la regla, reconocer los irregulares más comunes, escuchar el tiempo en contexto, leerlo y escribirlo con seguridad.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Plan de la clase — 60 minutos</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-min">0–10 min</div><div class="tl-text"><strong>Gramática</strong> — Formación del Past Simple regular</div></div>
+          <div class="tl-item"><div class="tl-min">10–20 min</div><div class="tl-text"><strong>Verbos Irregulares</strong> — Los 20 más importantes con ejercicio</div></div>
+          <div class="tl-item"><div class="tl-min">20–32 min</div><div class="tl-text"><strong>Listening</strong> — Audio con comprensión y análisis</div></div>
+          <div class="tl-item"><div class="tl-min">32–46 min</div><div class="tl-text"><strong>Reading</strong> — Texto auténtico con preguntas B1</div></div>
+          <div class="tl-item"><div class="tl-min">46–60 min</div><div class="tl-text"><strong>Writing</strong> — Ejercicios graduados de producción escrita</div></div>
+          <div class="tl-item" style="margin-bottom:0"><div class="tl-min">+ Extra</div><div class="tl-text"><strong>Tarea</strong> — Material completo para casa (Listening + Reading + Writing)</div></div>
+        </div>
+      </div>
+
+      <div class="card card-accent-blue">
+        <div style="font-size:0.85rem;color:var(--blue);font-weight:600;margin-bottom:6px">Cómo usar esta clase</div>
+        <p style="font-size:0.83rem;color:var(--ink3);line-height:1.6">Las instrucciones y explicaciones están en <strong style="color:var(--ink)">español</strong>. El inglés aparece solo donde es contenido de práctica. Avanza a tu ritmo usando el menú superior.</p>
+      </div>
+
+      <div class="page-nav">
+        <span></span>
+        <button class="nav-action" onclick="gotoPage('gram')">Comenzar → Gramática</button>
+      </div>
+    </div>
+
+    <!-- ===== GRAMÁTICA ===== -->
+    <div class="page" id="page-gram">
+      <div class="sec-eyebrow">Módulo 1 · 10 minutos</div>
+      <div class="sec-title">Formación del Past Simple</div>
+      <div class="time-badge">10 min</div>
+      <div class="sec-desc">El Past Simple describe acciones <strong>completadas en el pasado</strong>. Es el equivalente al pretérito indefinido del español. Existe en dos formas: verbos regulares (fáciles) y verbos irregulares (hay que memorizar).</div>
+
+      <!-- USOS -->
+      <div class="card">
+        <div class="card-title">¿Cuándo se usa?</div>
+        <table class="gram-table">
+          <tr><th>Uso</th><th>Ejemplo en inglés</th><th>Traducción</th></tr>
+          <tr><td><span class="gram-tag tag-use">Acción puntual terminada</span></td><td class="en">She called me yesterday.</td><td class="es">Ella me llamó ayer.</td></tr>
+          <tr><td><span class="gram-tag tag-use">Serie de eventos pasados</span></td><td class="en">He arrived, sat down and opened his laptop.</td><td class="es">Llegó, se sentó y abrió su laptop.</td></tr>
+          <tr><td><span class="gram-tag tag-use">Hábito en el pasado</span></td><td class="en">They played football every weekend.</td><td class="es">Jugaban al fútbol cada fin de semana.</td></tr>
+          <tr><td><span class="gram-tag tag-use">Tiempo específico</span></td><td class="en">I visited London in 2019.</td><td class="es">Visité Londres en 2019.</td></tr>
+        </table>
+        <div style="font-size:0.8rem;color:var(--ink3);margin-top:0.7rem">Palabras clave que lo acompañan: <span class="en">yesterday, last week/month/year, ago, in [año], when, that day</span></div>
+      </div>
+
+      <!-- REGULARES -->
+      <div class="card">
+        <div class="card-title">Verbos regulares <span class="gram-tag tag-reg">Regular</span></div>
+        <div class="card-subtitle">La regla más sencilla del inglés: agrega -ed al infinitivo.</div>
+
+        <div class="rule-box">
+          <div class="rule-formula">Sujeto + verbo-ed + complemento</div>
+          <div class="rule-detail">
+            <span class="en">I work → I worked</span> &nbsp;|&nbsp; <span class="en">She study → She studied</span> &nbsp;|&nbsp; <span class="en">He stop → He stopped</span>
+          </div>
+        </div>
+
+        <table class="gram-table" style="margin-top:0.9rem">
+          <tr><th>Caso</th><th>Regla</th><th>Ejemplo</th></tr>
+          <tr><td>Normal</td><td>+ <strong>ed</strong></td><td class="en">walk → walk<strong>ed</strong>, play → play<strong>ed</strong></td></tr>
+          <tr><td>Termina en -e</td><td>+ <strong>d</strong></td><td class="en">live → liv<strong>ed</strong>, love → lov<strong>ed</strong></td></tr>
+          <tr><td>Termina en consonante + y</td><td>y → <strong>ied</strong></td><td class="en">study → stud<strong>ied</strong>, try → tr<strong>ied</strong></td></tr>
+          <tr><td>CVC corto (con acento)</td><td>doble consonante + <strong>ed</strong></td><td class="en">stop → sto<strong>pped</strong>, plan → pla<strong>nned</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- NEGATIVA / INTERROGATIVA -->
+      <div class="card">
+        <div class="card-title">Formas negativa e interrogativa</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:0.5rem">
+          <div class="rule-box" style="margin:0">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Negativa</div>
+            <div class="rule-formula" style="font-size:0.95rem">Sujeto + <span style="color:var(--red)">did not (didn't)</span> + infinitivo</div>
+            <div class="rule-detail" style="margin-top:5px"><span class="en">She didn't work yesterday.</span><br><span class="es">Ella no trabajó ayer.</span></div>
+          </div>
+          <div class="rule-box" style="margin:0">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Interrogativa</div>
+            <div class="rule-formula" style="font-size:0.95rem"><span style="color:var(--blue)">Did</span> + sujeto + infinitivo?</div>
+            <div class="rule-detail" style="margin-top:5px"><span class="en">Did you work yesterday?</span><br><span class="es">¿Trabajaste ayer?</span></div>
+          </div>
+        </div>
+        <div class="card card-accent-gold" style="margin:0.9rem 0 0;padding:0.8rem 1rem">
+          <div style="font-size:0.82rem;color:#5c4200;line-height:1.6"><strong>Regla de oro:</strong> cuando usas <span class="en">did / didn't</span>, el verbo principal vuelve al infinitivo (sin -ed). <span class="en">"She didn't <u>worked</u>"</span> ❌ → <span class="en">"She didn't <u>work</u>"</span> ✅</div>
+        </div>
+      </div>
+
+      <!-- EJERCICIO -->
+      <div class="card">
+        <div class="card-title">Ejercicio rápido — regulares</div>
+        <div class="card-subtitle">Completa con la forma correcta del Past Simple.</div>
+
+        <div class="ex-item">
+          <div class="ex-label">Completa la oración</div>
+          <div class="ex-q">The student <input class="blank" id="g1" placeholder="study"> really hard last night. <span class="es">(to study)</span></div>
+          <button class="reveal-btn" onclick="toggleReveal('gr1')">Ver respuesta</button>
+          <div class="reveal-content" id="gr1"><strong>studied</strong> — "The student <em>studied</em> really hard last night." · Regla: consonante + y → ied</div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-label">Completa la oración</div>
+          <div class="ex-q">They <input class="blank" id="g2" placeholder="not arrive"> on time for the meeting. <span class="es">(negativa de to arrive)</span></div>
+          <button class="reveal-btn" onclick="toggleReveal('gr2')">Ver respuesta</button>
+          <div class="reveal-content" id="gr2"><strong>didn't arrive</strong> — "They <em>didn't arrive</em> on time." · Recuerda: después de didn't, infinitivo sin -ed.</div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-label">Elige la respuesta correcta</div>
+          <div class="ex-q">¿Cuál oración es correcta?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','g3')"><span class="opt-letter">A</span><span class="en">She didn't studied for the exam.</span></button>
+            <button class="opt" onclick="checkOpt(this,'correct','g3')"><span class="opt-letter">B</span><span class="en">She didn't study for the exam.</span></button>
+            <button class="opt" onclick="checkOpt(this,'wrong','g3')"><span class="opt-letter">C</span><span class="en">She not studied for the exam.</span></button>
+          </div>
+          <div class="fb fb-ok" id="g3-ok">✅ Correcto. Con <em>didn't</em> el verbo va en infinitivo: <em>study</em>, no <em>studied</em>.</div>
+          <div class="fb fb-no" id="g3-no">❌ Revisa la regla de oro: después de <em>didn't</em>, el verbo va en infinitivo.</div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="nav-action secondary" onclick="gotoPage('intro')">← Inicio</button>
+        <button class="nav-action" onclick="gotoPage('irreg')">Irregulares →</button>
+      </div>
+    </div>
+
+    <!-- ===== IRREGULARES ===== -->
+    <div class="page" id="page-irreg">
+      <div class="sec-eyebrow">Módulo 2 · 10 minutos</div>
+      <div class="sec-title">Verbos Irregulares esenciales</div>
+      <div class="time-badge">10 min</div>
+      <div class="sec-desc">Los verbos irregulares no siguen la regla -ed. Su forma de Past Simple hay que <strong>memorizar</strong>. Aquí están los 20 más frecuentes en el nivel B1–B2. Estúdialos de a 5 por día.</div>
+
+      <div class="card">
+        <div class="card-title">Los 20 esenciales</div>
+        <div class="card-subtitle">Formato: Infinitivo → Past Simple (traducción)</div>
+        <div class="irreg-grid">
+          <div class="irreg-item"><div class="irreg-base">be</div><div class="irreg-forms">was / were<span>★</span></div><div class="irreg-tr">ser / estar</div></div>
+          <div class="irreg-item"><div class="irreg-base">go</div><div class="irreg-forms">went<span>★</span></div><div class="irreg-tr">ir</div></div>
+          <div class="irreg-item"><div class="irreg-base">have</div><div class="irreg-forms">had</div><div class="irreg-tr">tener / haber</div></div>
+          <div class="irreg-item"><div class="irreg-base">say</div><div class="irreg-forms">said</div><div class="irreg-tr">decir</div></div>
+          <div class="irreg-item"><div class="irreg-base">get</div><div class="irreg-forms">got</div><div class="irreg-tr">obtener / llegar</div></div>
+          <div class="irreg-item"><div class="irreg-base">make</div><div class="irreg-forms">made</div><div class="irreg-tr">hacer / fabricar</div></div>
+          <div class="irreg-item"><div class="irreg-base">know</div><div class="irreg-forms">knew</div><div class="irreg-tr">saber / conocer</div></div>
+          <div class="irreg-item"><div class="irreg-base">think</div><div class="irreg-forms">thought</div><div class="irreg-tr">pensar / creer</div></div>
+          <div class="irreg-item"><div class="irreg-base">take</div><div class="irreg-forms">took</div><div class="irreg-tr">tomar / llevar</div></div>
+          <div class="irreg-item"><div class="irreg-base">come</div><div class="irreg-forms">came</div><div class="irreg-tr">venir</div></div>
+          <div class="irreg-item"><div class="irreg-base">see</div><div class="irreg-forms">saw</div><div class="irreg-tr">ver</div></div>
+          <div class="irreg-item"><div class="irreg-base">give</div><div class="irreg-forms">gave</div><div class="irreg-tr">dar</div></div>
+          <div class="irreg-item"><div class="irreg-base">find</div><div class="irreg-forms">found</div><div class="irreg-tr">encontrar</div></div>
+          <div class="irreg-item"><div class="irreg-base">tell</div><div class="irreg-forms">told</div><div class="irreg-tr">decir / contar</div></div>
+          <div class="irreg-item"><div class="irreg-base">buy</div><div class="irreg-forms">bought</div><div class="irreg-tr">comprar</div></div>
+          <div class="irreg-item"><div class="irreg-base">write</div><div class="irreg-forms">wrote</div><div class="irreg-tr">escribir</div></div>
+          <div class="irreg-item"><div class="irreg-base">read</div><div class="irreg-forms">read <span style="font-size:0.72rem">[red]</span></div><div class="irreg-tr">leer (se pronuncia diferente)</div></div>
+          <div class="irreg-item"><div class="irreg-base">leave</div><div class="irreg-forms">left</div><div class="irreg-tr">salir / dejar</div></div>
+          <div class="irreg-item"><div class="irreg-base">speak</div><div class="irreg-forms">spoke</div><div class="irreg-tr">hablar</div></div>
+          <div class="irreg-item"><div class="irreg-base">feel</div><div class="irreg-forms">felt</div><div class="irreg-tr">sentir</div></div>
+        </div>
+        <div style="font-size:0.78rem;color:var(--ink3);margin-top:0.7rem">★ = frecuencia muy alta — memorízalos primero.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ejercicio — Irregulares en contexto</div>
+        <div class="card-subtitle">Elige el pasado irregular correcto para cada oración.</div>
+
+        <div class="ex-item">
+          <div class="ex-q">Last summer, they <span style="font-weight:700">___</span> to Barcelona for a conference.</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','i1')"><span class="opt-letter">A</span>goed</button>
+            <button class="opt" onclick="checkOpt(this,'correct','i1')"><span class="opt-letter">B</span>went</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','i1')"><span class="opt-letter">C</span>go</button>
+          </div>
+          <div class="fb fb-ok" id="i1-ok">✅ <em>went</em> — pasado irregular de <em>go</em>. "goed" no existe.</div>
+          <div class="fb fb-no" id="i1-no">❌ <em>go</em> es irregular. Su pasado es <em>went</em>.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-q">She <span style="font-weight:700">___</span> her professor an email at midnight.</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','i2')"><span class="opt-letter">A</span>writed</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','i2')"><span class="opt-letter">B</span>written</button>
+            <button class="opt" onclick="checkOpt(this,'correct','i2')"><span class="opt-letter">C</span>wrote</button>
+          </div>
+          <div class="fb fb-ok" id="i2-ok">✅ <em>wrote</em> — pasado simple de <em>write</em>. (<em>written</em> es participio, diferente tiempo.)</div>
+          <div class="fb fb-no" id="i2-no">❌ El pasado de <em>write</em> es <em>wrote</em>. <em>written</em> es participio pasado.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-q">I <span style="font-weight:700">___</span> really nervous before the oral exam.</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'correct','i3')"><span class="opt-letter">A</span>felt</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','i3')"><span class="opt-letter">B</span>feeled</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','i3')"><span class="opt-letter">C</span>feel</button>
+          </div>
+          <div class="fb fb-ok" id="i3-ok">✅ <em>felt</em> — pasado de <em>feel</em>. Muy útil en textos académicos.</div>
+          <div class="fb fb-no" id="i3-no">❌ <em>feel</em> es irregular → <em>felt</em>. Nunca "feeled".</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-q">The researcher <span style="font-weight:700">___</span> an important pattern in the data.</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','i4')"><span class="opt-letter">A</span>finded</button>
+            <button class="opt" onclick="checkOpt(this,'correct','i4')"><span class="opt-letter">B</span>found</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','i4')"><span class="opt-letter">C</span>founds</button>
+          </div>
+          <div class="fb fb-ok" id="i4-ok">✅ <em>found</em> — pasado de <em>find</em>. Muy frecuente en textos académicos.</div>
+          <div class="fb fb-no" id="i4-no">❌ El pasado de <em>find</em> es <em>found</em>. "finded" no existe.</div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="nav-action secondary" onclick="gotoPage('gram')">← Gramática</button>
+        <button class="nav-action" onclick="gotoPage('listen')">Listening →</button>
+      </div>
+    </div>
+
+    <!-- ===== LISTENING ===== -->
+    <div class="page" id="page-listen">
+      <div class="sec-eyebrow">Módulo 3 · 12 minutos</div>
+      <div class="sec-title">Listening</div>
+      <div class="time-badge">12 min</div>
+      <div class="sec-desc">Escucharás una conversación entre dos estudiantes universitarios hablando sobre su semana pasada. Escucha primero sin leer el texto. Luego revela el transcript si lo necesitas.</div>
+
+      <div class="card card-accent-blue">
+        <div style="font-size:0.83rem;color:var(--blue);line-height:1.6"><strong>Antes de escuchar:</strong> presta atención a los verbos en pasado. ¿Puedes identificar cuáles son regulares y cuáles irregulares? Anótalos mentalmente.</div>
+      </div>
+
+      <div class="audio-wrap">
+        <div class="audio-label">Audio — "A Tough Week"</div>
+        <div class="audio-transcript" id="tr-main">
+          <strong>Laura:</strong> Hey Marco, how <strong>was</strong> your week? You look exhausted.<br><br>
+          <strong>Marco:</strong> Oh man, it <strong>was</strong> rough. I <strong>had</strong> three exams in four days.<br><br>
+          <strong>Laura:</strong> Three?! How <strong>did</strong> you manage that?<br><br>
+          <strong>Marco:</strong> I honestly don't know. I <strong>studied</strong> all Sunday, <strong>went</strong> to bed at two in the morning, and <strong>woke up</strong> at six. I <strong>felt</strong> terrible on Monday.<br><br>
+          <strong>Laura:</strong> <strong>Did</strong> you pass them?<br><br>
+          <strong>Marco:</strong> I <strong>think</strong> so. The professor <strong>said</strong> the results <strong>came</strong> out yesterday, but I <strong>didn't check</strong> my email yet. I'm scared.<br><br>
+          <strong>Laura:</strong> I <strong>saw</strong> María this morning and she <strong>told</strong> me she <strong>got</strong> a B on the chemistry one. So maybe you did well too!<br><br>
+          <strong>Marco:</strong> That <strong>makes</strong> me feel better. I <strong>worked</strong> really hard — I even <strong>wrote</strong> a 10-page summary for the biology exam.<br><br>
+          <strong>Laura:</strong> Wow. Okay, forget the results — you <strong>deserved</strong> a break. Did you do anything fun at least?<br><br>
+          <strong>Marco:</strong> Ha! I <strong>watched</strong> one episode of a series on Friday night. That <strong>was</strong> my reward.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playAudio(1,this)">▶</button>
+          <div class="audio-meta">
+            <div class="audio-name">A Tough Week — Marco & Laura</div>
+            <div class="prog-track" onclick="seekAudio(event,1)"><div class="prog-fill" id="fill1"></div></div>
+            <div class="audio-time" id="atime1">0:00 / 1:05</div>
+          </div>
+          <button class="speed-btn" onclick="cycleSpeed(this)" data-speed="0.9">1x</button>
+        </div>
+        <div>
+          <button class="transcript-toggle" onclick="toggleTranscript('tr-main',this)">📄 Mostrar transcript</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Comprensión auditiva</div>
+        <div class="card-subtitle">Responde sin ver el transcript primero.</div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 1</div>
+          <div class="ex-q">¿Cuántos exámenes tuvo Marco durante la semana?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','l1')"><span class="opt-letter">A</span>Two</button>
+            <button class="opt" onclick="checkOpt(this,'correct','l1')"><span class="opt-letter">B</span>Three</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','l1')"><span class="opt-letter">C</span>Four</button>
+          </div>
+          <div class="fb fb-ok" id="l1-ok">✅ Correcto. Marco dijo "I had three exams in four days."</div>
+          <div class="fb fb-no" id="l1-no">❌ Escucha de nuevo el inicio. Marco menciona el número explícitamente.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 2</div>
+          <div class="ex-q">¿A qué hora se fue a dormir Marco el domingo?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','l2')"><span class="opt-letter">A</span>At midnight</button>
+            <button class="opt" onclick="checkOpt(this,'correct','l2')"><span class="opt-letter">B</span>At two in the morning</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','l2')"><span class="opt-letter">C</span>At six in the morning</button>
+          </div>
+          <div class="fb fb-ok" id="l2-ok">✅ Correcto. "I went to bed at two in the morning."</div>
+          <div class="fb fb-no" id="l2-no">❌ Fíjate: las 6 es cuando se levantó, no cuando se durmió.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 3</div>
+          <div class="ex-q">¿Qué hizo Marco el viernes por la noche como "premio"?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','l3')"><span class="opt-letter">A</span>He went out with friends</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','l3')"><span class="opt-letter">B</span>He read a book</button>
+            <button class="opt" onclick="checkOpt(this,'correct','l3')"><span class="opt-letter">C</span>He watched one episode of a series</button>
+          </div>
+          <div class="fb fb-ok" id="l3-ok">✅ "I watched one episode of a series on Friday night."</div>
+          <div class="fb fb-no" id="l3-no">❌ Revisa el final del audio.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ex-item" style="border:none;background:none;padding:0">
+          <div class="ex-label" style="color:var(--blue)">Análisis lingüístico — nivel B1</div>
+          <div class="ex-q" style="margin-bottom:8px">Identifica en el transcript al menos <strong>4 verbos en Past Simple</strong>: 2 regulares y 2 irregulares. Escríbelos abajo con su infinitivo.</div>
+          <textarea id="lang-analysis" placeholder="Regulares: studied (study), worked (work)...&#10;Irregulares: went (go), felt (feel)..."></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('lang-ans')">Ver análisis completo</button>
+          <div class="reveal-content" id="lang-ans">
+            <strong>Regulares (-ed):</strong> studied, worked, watched, deserved<br>
+            <strong>Irregulares:</strong> was/were (be), had (have), went (go), felt (feel), said (say), came (come), saw (see), told (tell), got (get), wrote (write)<br>
+            <em>Nota:</em> la conversación usa past simple en casi todas las frases porque habla de una semana pasada.
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="nav-action secondary" onclick="gotoPage('irreg')">← Irregulares</button>
+        <button class="nav-action" onclick="gotoPage('reading')">Reading →</button>
+      </div>
+    </div>
+
+    <!-- ===== READING ===== -->
+    <div class="page" id="page-reading">
+      <div class="sec-eyebrow">Módulo 4 · 14 minutos</div>
+      <div class="sec-title">Reading</div>
+      <div class="time-badge">14 min</div>
+      <div class="sec-desc">Lee el siguiente texto sobre la historia de un emprendedor universitario. Está escrito en Past Simple, que es el tiempo estándar para narrar eventos pasados en inglés. Lee en voz alta para practicar también pronunciación.</div>
+
+      <div class="card">
+        <div class="card-title">The Student Who Built an App</div>
+
+        <div class="reading-body">
+          <p><span class="par-n">1</span>In 2018, a 20-year-old computer science student named David <strong>decided</strong> to build a mobile app for his university campus. He <strong>noticed</strong> that many students <strong>struggled</strong> to find study groups before exams, so he <strong>saw</strong> an opportunity to solve a real problem.</p>
+
+          <p><span class="par-n">2</span>David <strong>spent</strong> the first two months doing research. He <strong>talked</strong> to classmates, <strong>read</strong> articles about similar apps in other countries, and <strong>wrote</strong> detailed notes about what features students <strong>wanted</strong> most. He <strong>didn't rush</strong> into coding right away — he <strong>thought</strong> planning was the most important step.</p>
+
+          <p><span class="par-n">3</span>Once he <strong>had</strong> a clear plan, he <strong>started</strong> developing the app. He <strong>worked</strong> late every night and <strong>often missed</strong> social events with his friends. Some people <strong>told</strong> him he <strong>was</strong> wasting his time, but David <strong>believed</strong> in his idea. He <strong>didn't give up</strong>.</p>
+
+          <p><span class="par-n">4</span>After six months, David <strong>launched</strong> the app. In the first week, over 500 students <strong>downloaded</strong> it and <strong>created</strong> study groups. The university administration <strong>heard</strong> about the app and <strong>contacted</strong> him to offer official support. It <strong>became</strong> the official study platform for the entire campus.</p>
+
+          <p><span class="par-n">5</span>David later <strong>said</strong> in an interview: "I <strong>started</strong> this project because I <strong>saw</strong> a need. I <strong>didn't know</strong> it would grow this big. The most important thing <strong>was</strong> that I <strong>kept going</strong> even when it <strong>got</strong> difficult."</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Comprensión lectora</div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 1 — detalle</div>
+          <div class="ex-q">¿Qué problema <em>específico</em> intentó resolver David con su app?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','r1')"><span class="opt-letter">A</span>Students couldn't register for classes online</button>
+            <button class="opt" onclick="checkOpt(this,'correct','r1')"><span class="opt-letter">B</span>Students struggled to find study groups before exams</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','r1')"><span class="opt-letter">C</span>The university didn't have a campus app</button>
+          </div>
+          <div class="fb fb-ok" id="r1-ok">✅ Párrafo 1: "He noticed that many students struggled to find study groups before exams."</div>
+          <div class="fb fb-no" id="r1-no">❌ Vuelve al párrafo 1 y busca la razón que motivó a David.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 2 — inferencia</div>
+          <div class="ex-q">¿Qué podemos inferir sobre la personalidad de David según el texto?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','r2')"><span class="opt-letter">A</span>He was impulsive and didn't like to plan</button>
+            <button class="opt" onclick="checkOpt(this,'correct','r2')"><span class="opt-letter">B</span>He was determined, patient and strategic</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','r2')"><span class="opt-letter">C</span>He gave up when people doubted him</button>
+          </div>
+          <div class="fb fb-ok" id="r2-ok">✅ El texto menciona que planeó antes de codificar, trabajó tarde y no se rindió — señales de determinación y estrategia.</div>
+          <div class="fb fb-no" id="r2-no">❌ El texto dice explícitamente "He didn't give up." Revisa los párrafos 2 y 3.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 3 — vocabulario en contexto</div>
+          <div class="ex-q">La palabra <strong>"launch"</strong> (párrafo 4) en este contexto significa:</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','r3')"><span class="opt-letter">A</span>Lanzar físicamente un objeto al aire</button>
+            <button class="opt" onclick="checkOpt(this,'correct','r3')"><span class="opt-letter">B</span>Publicar / poner a disposición del público</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','r3')"><span class="opt-letter">C</span>Cancelar un proyecto</button>
+          </div>
+          <div class="fb fb-ok" id="r3-ok">✅ En tecnología, <em>to launch</em> = lanzar al mercado / publicar. "He launched the app" = publicó la app.</div>
+          <div class="fb fb-no" id="r3-no">❌ Piensa en el contexto: David terminó de desarrollar y luego _____ la app.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ex-item" style="border:none;background:none;padding:0">
+          <div class="ex-label" style="color:var(--blue)">Análisis de texto — nivel B1</div>
+          <div class="ex-q" style="margin-bottom:8px">¿Por qué crees que el texto usa Past Simple y no presente? ¿Qué cambiaría si estuviera en presente? Escribe 2–3 oraciones en español.</div>
+          <textarea id="reading-analysis" placeholder="El texto usa Past Simple porque..."></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('ranalysis')">Ver respuesta guía</button>
+          <div class="reveal-content" id="ranalysis">El texto usa Past Simple porque narra eventos ya completados en un momento concreto del pasado (2018). Si estuviera en presente, cambiaría el significado completamente: pasaría de ser una narración histórica a una descripción de una situación actual o habitual. El Past Simple crea un sentido de "historia" que el presente simple no puede lograr.</div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="nav-action secondary" onclick="gotoPage('listen')">← Listening</button>
+        <button class="nav-action" onclick="gotoPage('writing')">Writing →</button>
+      </div>
+    </div>
+
+    <!-- ===== WRITING ===== -->
+    <div class="page" id="page-writing">
+      <div class="sec-eyebrow">Módulo 5 · 14 minutos</div>
+      <div class="sec-title">Writing</div>
+      <div class="time-badge">14 min</div>
+      <div class="sec-desc">La producción escrita es donde se consolida el aprendizaje gramatical. Trabajaremos de menor a mayor complejidad: oraciones simples → traducciones → párrafo completo.</div>
+
+      <!-- ACTIVIDAD 1 -->
+      <div class="card">
+        <div class="card-title">Actividad 1 — Ordena las palabras</div>
+        <div class="card-subtitle">Forma oraciones en Past Simple. Haz clic en las palabras en el orden correcto.</div>
+
+        <div class="ex-item">
+          <div class="ex-label">Oración 1</div>
+          <div class="ex-q"><em style="color:var(--ink3)">Ella encontró el libro en la biblioteca.</em></div>
+          <div class="word-chips" id="chips-w1">
+            <span class="chip" onclick="addChip(this,'bw1')">book</span>
+            <span class="chip" onclick="addChip(this,'bw1')">She</span>
+            <span class="chip" onclick="addChip(this,'bw1')">library</span>
+            <span class="chip" onclick="addChip(this,'bw1')">found</span>
+            <span class="chip" onclick="addChip(this,'bw1')">the</span>
+            <span class="chip" onclick="addChip(this,'bw1')">in</span>
+            <span class="chip" onclick="addChip(this,'bw1')">the</span>
+          </div>
+          <div style="font-size:11px;color:var(--ink3);margin:4px 0 2px">Tu oración (haz clic para quitar la última palabra):</div>
+          <div class="build-area" id="bw1" onclick="removeLastChip('bw1','chips-w1')"><span style="color:var(--ink3);font-size:0.82rem" id="bw1-ph">Haz clic en las palabras...</span></div>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:6px">
+            <button class="reveal-btn" onclick="resetChips('bw1','chips-w1','bw1-ph')">↺ Reiniciar</button>
+            <button class="reveal-btn" onclick="toggleReveal('bw1-ans')">Ver respuesta</button>
+          </div>
+          <div class="reveal-content" id="bw1-ans"><strong>She found the book in the library.</strong></div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Oración 2</div>
+          <div class="ex-q"><em style="color:var(--ink3)">Ellos no fueron a la clase ayer.</em></div>
+          <div class="word-chips" id="chips-w2">
+            <span class="chip" onclick="addChip(this,'bw2')">class</span>
+            <span class="chip" onclick="addChip(this,'bw2')">They</span>
+            <span class="chip" onclick="addChip(this,'bw2')">go</span>
+            <span class="chip" onclick="addChip(this,'bw2')">didn't</span>
+            <span class="chip" onclick="addChip(this,'bw2')">yesterday</span>
+            <span class="chip" onclick="addChip(this,'bw2')">to</span>
+          </div>
+          <div style="font-size:11px;color:var(--ink3);margin:4px 0 2px">Tu oración:</div>
+          <div class="build-area" id="bw2" onclick="removeLastChip('bw2','chips-w2')"><span style="color:var(--ink3);font-size:0.82rem" id="bw2-ph">Haz clic en las palabras...</span></div>
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <button class="reveal-btn" onclick="resetChips('bw2','chips-w2','bw2-ph')">↺ Reiniciar</button>
+            <button class="reveal-btn" onclick="toggleReveal('bw2-ans')">Ver respuesta</button>
+          </div>
+          <div class="reveal-content" id="bw2-ans"><strong>They didn't go to class yesterday.</strong> — Nota: con <em>didn't</em>, el verbo es <em>go</em> (infinitivo), no <em>went</em>.</div>
+        </div>
+      </div>
+
+      <!-- ACTIVIDAD 2 -->
+      <div class="card">
+        <div class="card-title">Actividad 2 — Traducciones</div>
+        <div class="card-subtitle">Escribe las traducciones al inglés. Usa el pasado correcto (regular o irregular).</div>
+
+        <div class="ex-item">
+          <div class="writing-prompt">1. <span class="eng">"El profesor nos dio mucha tarea la semana pasada."</span></div>
+          <textarea id="t1" placeholder="English:"></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('t1-ans')">Ver respuesta</button>
+          <div class="reveal-content" id="t1-ans"><strong>The professor gave us a lot of homework last week.</strong><br><em>gave</em> = pasado irregular de <em>give</em></div>
+        </div>
+
+        <div class="ex-item">
+          <div class="writing-prompt">2. <span class="eng">"¿Estudió ella para el examen de química?"</span></div>
+          <textarea id="t2" placeholder="English:"></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('t2-ans')">Ver respuesta</button>
+          <div class="reveal-content" id="t2-ans"><strong>Did she study for the chemistry exam?</strong><br>Interrogativa: Did + sujeto + infinitivo. Nunca "Did she studied..."</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="writing-prompt">3. <span class="eng">"No supe la respuesta a la última pregunta."</span></div>
+          <textarea id="t3" placeholder="English:"></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('t3-ans')">Ver respuesta</button>
+          <div class="reveal-content" id="t3-ans"><strong>I didn't know the answer to the last question.</strong><br><em>know</em> es irregular (knew), pero con <em>didn't</em> va en infinitivo.</div>
+        </div>
+      </div>
+
+      <!-- ACTIVIDAD 3 -->
+      <div class="card">
+        <div class="card-title">Actividad 3 — Párrafo libre (nivel B1)</div>
+        <div class="card-subtitle">Escritura extendida — consolida todo lo aprendido.</div>
+        <div class="card card-accent-gold" style="padding:0.9rem 1.1rem;margin-bottom:0.9rem">
+          <div style="font-size:0.83rem;color:#5c4200;line-height:1.65">
+            <strong>Consigna:</strong> Describe cómo fue tu última semana de clases. Escribe un párrafo de <strong>7–10 oraciones</strong> en inglés usando Past Simple. Incluye:<br>
+            — Al menos 3 verbos irregulares de la lista<br>
+            — Al menos 2 formas negativas con <em>didn't</em><br>
+            — Al menos 1 pregunta retórica o indirecta<br>
+            — Palabras clave: <em>last week, yesterday, on Monday, ago</em>
+          </div>
+        </div>
+        <textarea id="free-write" style="min-height:160px" placeholder="Last week was really intense. On Monday, I..."></textarea>
+        <button class="reveal-btn" onclick="toggleReveal('fw-model')">Ver párrafo modelo de referencia</button>
+        <div class="reveal-content" id="fw-model">
+          <em>"Last week was one of the most demanding weeks of the semester. On Monday, I had a two-hour lecture on research methods that I found really confusing. I didn't understand the main concepts at first, so I went to the library and read three chapters of the textbook. On Wednesday, I wrote a short essay for my communication class — it took me four hours. I didn't sleep much that night. By Thursday, I felt exhausted, but I still went to all my classes. Was it worth it? I think so. I learned more in five days than I did in the entire previous month."</em>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="nav-action secondary" onclick="gotoPage('reading')">← Reading</button>
+        <button class="nav-action" onclick="gotoPage('tarea')">Ver Tarea →</button>
+      </div>
+    </div>
+
+    <!-- ===== TAREA ===== -->
+    <div class="page" id="page-tarea">
+      <div class="tarea-banner">
+        <div class="tarea-icon">📋</div>
+        <div class="tarea-h">Tarea para casa</div>
+        <div class="tarea-s">Todo el material está aquí — sin links externos, sin recursos adicionales</div>
+      </div>
+
+      <!-- TAREA LISTENING -->
+      <div class="card">
+        <div class="card-title">Tarea 1 — Listening <span class="badge badge-b1">B1</span></div>
+        <div class="card-subtitle">"The Job Interview" — La entrevista de trabajo</div>
+        <div class="sec-desc" style="margin-bottom:0.8rem">Escucha la conversación. Primero sin transcript. Luego responde las preguntas. Puedes escuchar hasta 3 veces.</div>
+
+        <div class="audio-wrap">
+          <div class="audio-label">Audio — "The Job Interview"</div>
+          <div class="audio-transcript" id="tr-hw">
+            <strong>Interviewer:</strong> So, tell me about your last job. What <strong>did</strong> you do there?<br><br>
+            <strong>Candidate:</strong> I <strong>worked</strong> as a junior analyst at a tech company for two years. I <strong>managed</strong> data reports and <strong>helped</strong> the team with presentations.<br><br>
+            <strong>Interviewer:</strong> <strong>Did</strong> you work independently or with a team?<br><br>
+            <strong>Candidate:</strong> Both. I <strong>collaborated</strong> with a team of five, but I also <strong>handled</strong> some projects on my own. Last year, I <strong>led</strong> a project that <strong>reduced</strong> reporting time by 30%.<br><br>
+            <strong>Interviewer:</strong> Impressive. Why <strong>did</strong> you leave that position?<br><br>
+            <strong>Candidate:</strong> I <strong>wanted</strong> new challenges. The company <strong>was</strong> great, but I <strong>felt</strong> I <strong>needed</strong> to grow. I <strong>decided</strong> to look for a role where I could develop more advanced skills.<br><br>
+            <strong>Interviewer:</strong> That makes sense. What <strong>was</strong> the biggest challenge you <strong>faced</strong> in that role?<br><br>
+            <strong>Candidate:</strong> Probably the first month. I <strong>didn't know</strong> the systems well and I <strong>made</strong> some mistakes. But I <strong>learned</strong> quickly and by the second month I <strong>felt</strong> much more confident.
+          </div>
+          <div class="audio-controls">
+            <button class="play-btn" id="play2" onclick="playAudio(2,this)">▶</button>
+            <div class="audio-meta">
+              <div class="audio-name">The Job Interview</div>
+              <div class="prog-track" onclick="seekAudio(event,2)"><div class="prog-fill" id="fill2"></div></div>
+              <div class="audio-time" id="atime2">0:00 / 1:10</div>
+            </div>
+            <button class="speed-btn" onclick="cycleSpeed(this)" data-speed="0.9">1x</button>
+          </div>
+          <button class="transcript-toggle" onclick="toggleTranscript('tr-hw',this)">📄 Mostrar transcript</button>
+        </div>
+
+        <div class="ex-item" style="margin-top:0.9rem">
+          <div class="ex-label">Pregunta 1</div>
+          <div class="ex-q">¿Cuánto tiempo trabajó el candidato en su trabajo anterior?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','h1')"><span class="opt-letter">A</span>One year</button>
+            <button class="opt" onclick="checkOpt(this,'correct','h1')"><span class="opt-letter">B</span>Two years</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','h1')"><span class="opt-letter">C</span>Three years</button>
+          </div>
+          <div class="fb fb-ok" id="h1-ok">✅ "I worked as a junior analyst at a tech company for two years."</div>
+          <div class="fb fb-no" id="h1-no">❌ Escucha la primera respuesta del candidato.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 2</div>
+          <div class="ex-q">¿Cuál fue el mayor logro del candidato en ese trabajo?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','h2')"><span class="opt-letter">A</span>He hired five new employees</button>
+            <button class="opt" onclick="checkOpt(this,'correct','h2')"><span class="opt-letter">B</span>He led a project that reduced reporting time by 30%</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','h2')"><span class="opt-letter">C</span>He developed a new software system</button>
+          </div>
+          <div class="fb fb-ok" id="h2-ok">✅ "I led a project that reduced reporting time by 30%."</div>
+          <div class="fb fb-no" id="h2-no">❌ El candidato menciona un logro específico con porcentaje.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 3 — análisis B1</div>
+          <div class="ex-q">¿Por qué el candidato <em>dejó</em> su trabajo anterior? Responde en inglés con tus propias palabras (2 oraciones mínimo).</div>
+          <textarea placeholder="He left because..."></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('h3-ans')">Ver respuesta modelo</button>
+          <div class="reveal-content" id="h3-ans"><em>"He left his previous job because he wanted new challenges and felt he needed to grow professionally. He decided to look for a position where he could develop more advanced skills."</em></div>
+        </div>
+      </div>
+
+      <!-- TAREA READING -->
+      <div class="card">
+        <div class="card-title">Tarea 2 — Reading <span class="badge badge-b1">B1</span></div>
+        <div class="card-subtitle">"Marie Curie's First Years in Paris"</div>
+        <div class="sec-desc" style="margin-bottom:0.8rem">Lee el texto y responde las preguntas. Identifica también los verbos en Past Simple.</div>
+
+        <div class="reading-body">
+          <p><span class="par-n">1</span>Marie Curie <strong>arrived</strong> in Paris in 1891 at the age of 23. She <strong>had</strong> very little money and <strong>spoke</strong> limited French, but she <strong>was</strong> determined to study physics at the Sorbonne — one of the most prestigious universities in the world. She <strong>became</strong> the first woman to enroll in the science faculty.</p>
+
+          <p><span class="par-n">2</span>Her first years <strong>were</strong> extremely difficult. She <strong>lived</strong> in a tiny, cold room near the university and <strong>often didn't have</strong> enough money for food. During the harsh Paris winters, she <strong>wore</strong> all her clothes at once to stay warm. Despite these hardships, she <strong>worked</strong> tirelessly.</p>
+
+          <p><span class="par-n">3</span>Marie <strong>studied</strong> up to twelve hours a day. She <strong>taught</strong> herself advanced mathematics because her early education in Poland <strong>didn't cover</strong> the topics she <strong>needed</strong>. In 1893, she <strong>earned</strong> her degree in physics — the first woman to do so at the Sorbonne. A year later, she <strong>got</strong> a second degree in mathematics.</p>
+
+          <p><span class="par-n">4</span>In 1898, alongside her husband Pierre, Marie <strong>discovered</strong> two new chemical elements: polonium and radium. The scientific community <strong>didn't immediately accept</strong> her work, partly because she <strong>was</strong> a woman. But she <strong>continued</strong> her research with extraordinary discipline. In 1903, she <strong>became</strong> the first woman to receive a Nobel Prize.</p>
+        </div>
+
+        <div class="ex-item" style="margin-top:0.8rem">
+          <div class="ex-label">Pregunta 1 — inferencia</div>
+          <div class="ex-q">¿Qué nos dice el párrafo 2 sobre el carácter de Marie Curie?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','hr1')"><span class="opt-letter">A</span>She was easily discouraged by difficult situations</button>
+            <button class="opt" onclick="checkOpt(this,'correct','hr1')"><span class="opt-letter">B</span>She was resilient and committed despite hardship</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','hr1')"><span class="opt-letter">C</span>She depended on financial help from others</button>
+          </div>
+          <div class="fb fb-ok" id="hr1-ok">✅ "Despite these hardships, she worked tirelessly" — trabajó incansablemente a pesar de las dificultades. Eso es resiliencia.</div>
+          <div class="fb fb-no" id="hr1-no">❌ La palabra clave es "Despite" — revisa el párrafo 2.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Pregunta 2 — vocabulario</div>
+          <div class="ex-q">¿Qué significa <strong>"tirelessly"</strong> en el contexto del párrafo 2?</div>
+          <div class="opts">
+            <button class="opt" onclick="checkOpt(this,'wrong','hr2')"><span class="opt-letter">A</span>De manera descuidada</button>
+            <button class="opt" onclick="checkOpt(this,'correct','hr2')"><span class="opt-letter">B</span>Incansablemente, sin rendirse</button>
+            <button class="opt" onclick="checkOpt(this,'wrong','hr2')"><span class="opt-letter">C</span>Con mucho sueño</button>
+          </div>
+          <div class="fb fb-ok" id="hr2-ok">✅ <em>tirelessly</em> = sin cansarse, de manera incansable. Raíz: <em>tire</em> (cansarse) + <em>-less</em> (sin) + <em>-ly</em> (adverbio).</div>
+          <div class="fb fb-no" id="hr2-no">❌ Descompón la palabra: tire (cansarse) + less (sin) + ly (adverbio) = ¿?</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="ex-label">Tarea de escritura sobre el texto — nivel B1</div>
+          <div class="ex-q">Escribe un párrafo de 5–7 oraciones en inglés describiendo los desafíos que enfrentó Marie Curie. Usa Past Simple. Incluye al menos 2 verbos irregulares.</div>
+          <textarea style="min-height:130px" placeholder="Marie Curie faced many challenges..."></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('hr3-model')">Ver modelo</button>
+          <div class="reveal-content" id="hr3-model"><em>"Marie Curie faced enormous challenges during her years in Paris. She didn't have much money and often struggled to pay for food. She lived in a very cold, small room and wore all her clothes at once in winter. Despite this, she studied twelve hours a day and taught herself advanced mathematics. She earned her degree in physics in 1893 and became the first woman to achieve this at the Sorbonne. Her determination was truly remarkable."</em></div>
+        </div>
+      </div>
+
+      <!-- TAREA WRITING -->
+      <div class="card">
+        <div class="card-title">Tarea 3 — Writing <span class="badge badge-b1">B1</span></div>
+        <div class="card-subtitle">Producción escrita extendida — Past Simple</div>
+
+        <div class="ex-item">
+          <div class="ex-label">Ejercicio 1 — Traducciones</div>
+          <div class="writing-prompt">1. <span class="eng">"Los estudiantes no entendieron la explicación del profesor."</span></div>
+          <textarea placeholder="English:"></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('hw1-ans')">Ver respuesta</button>
+          <div class="reveal-content" id="hw1-ans"><strong>The students didn't understand the professor's explanation.</strong><br><em>understand</em> es irregular → <em>understood</em>, pero con <em>didn't</em> va en infinitivo.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="writing-prompt">2. <span class="eng">"¿Tomaron apuntes durante la conferencia?"</span></div>
+          <textarea placeholder="English:"></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('hw2-ans')">Ver respuesta</button>
+          <div class="reveal-content" id="hw2-ans"><strong>Did they take notes during the lecture?</strong><br><em>take</em> irregular → <em>took</em>, pero en pregunta con <em>Did</em>: infinitivo <em>take</em>.</div>
+        </div>
+
+        <div class="ex-item">
+          <div class="writing-prompt">3. <span class="eng">"Mi amigo se fue a estudiar al extranjero hace dos años y le fue muy bien."</span></div>
+          <textarea placeholder="English:"></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('hw3-ans')">Ver respuesta</button>
+          <div class="reveal-content" id="hw3-ans"><strong>My friend went to study abroad two years ago and did very well.</strong><br>Dos verbos irregulares: <em>go → went</em> / <em>do → did</em></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ex-item" style="border:none;background:none;padding:0">
+          <div class="ex-label" style="color:#1a3a6b">Ejercicio 2 — Redacción libre (tarea principal)</div>
+          <div class="card card-accent-gold" style="padding:0.9rem 1.1rem;margin-bottom:0.9rem">
+            <div style="font-size:0.83rem;color:#5c4200;line-height:1.65">
+              <strong>Consigna:</strong> Escribe un texto de <strong>10–12 oraciones</strong> sobre una persona que admires (puede ser real o ficticia) y los logros que alcanzó en el pasado. Usa:<br>
+              — Past Simple (toda la narración)<br>
+              — Mínimo 5 verbos irregulares distintos<br>
+              — Al menos 2 oraciones negativas<br>
+              — Al menos 1 pregunta directa o retórica<br>
+              — Marcadores de tiempo: <em>in [año], when, after, later, finally</em>
+            </div>
+          </div>
+          <textarea id="hw-free" style="min-height:200px" placeholder="[Nombre] was born in... He/She always wanted to... In [año], he/she decided to..."></textarea>
+          <button class="reveal-btn" onclick="toggleReveal('hw-model')">Ver párrafo modelo</button>
+          <div class="reveal-content" id="hw-model"><em>"Steve Jobs was one of the most influential figures in technology. He grew up in California and showed an interest in electronics from a very young age. In 1976, he co-founded Apple with Steve Wozniak in his parents' garage. He didn't finish his university degree, but that didn't stop him. He thought differently about design and user experience. When Apple launched the first Macintosh in 1984, it changed the computer industry forever. Later, the company introduced the iPod, the iPhone, and the iPad — products that transformed how people communicate. Jobs didn't always succeed, of course. The board of directors removed him from Apple in 1985. But he came back in 1997 and led the company to unprecedented success. Was he perfect? No. But he believed in his vision and never stopped creating."</em></div>
+        </div>
+      </div>
+
+      <div class="card card-accent-green">
+        <div style="font-size:0.88rem;color:#1b4332;font-weight:600;margin-bottom:6px">Próximos pasos en tu ruta de aprendizaje</div>
+        <p style="font-size:0.83rem;color:#2d6a4f;line-height:1.65">Practica 15–20 minutos diarios. Sugiero: lunes — verbos irregulares (5 nuevos), miércoles — escribe 5 oraciones en Past Simple sobre tu día, viernes — revisa y corrige. En 4 semanas habrás internalizado los principales tiempos verbales.</p>
+      </div>
+
+      <div class="page-nav">
+        <button class="nav-action secondary" onclick="gotoPage('writing')">← Writing</button>
+        <button class="nav-action" onclick="gotoPage('intro')">↑ Volver al inicio</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const pages = ['intro','gram','irreg','listen','reading','writing','tarea'];
+
+function gotoPage(id) {
+  pages.forEach(p => {
+    document.getElementById('page-' + p).classList.remove('active');
+    document.getElementById('nav-' + p).classList.remove('active');
+  });
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo({top: 0});
+}
+
+function toggleReveal(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function toggleTranscript(id, btn) {
+  const el = document.getElementById(id);
+  const show = el.style.display === 'none' || el.style.display === '';
+  el.style.display = show ? 'block' : 'none';
+  btn.textContent = show ? '📄 Ocultar transcript' : '📄 Mostrar transcript';
+}
+
+function checkOpt(btn, type, qid) {
+  const parent = btn.closest('.ex-item');
+  parent.querySelectorAll('.opt').forEach(b => {
+    b.classList.remove('correct', 'wrong');
+    b.style.pointerEvents = 'none';
+  });
+  btn.classList.add(type);
+  const ok = document.getElementById(qid + '-ok');
+  const no = document.getElementById(qid + '-no');
+  if (type === 'correct' && ok) ok.classList.add('show');
+  if (type === 'wrong' && no) no.classList.add('show');
+}
+
+const bState = {};
+function addChip(chip, buildId) {
+  if (!bState[buildId]) bState[buildId] = [];
+  bState[buildId].push(chip.textContent);
+  chip.classList.add('used');
+  renderBuild(buildId);
+}
+function removeLastChip(buildId, chipsId) {
+  if (!bState[buildId] || !bState[buildId].length) return;
+  const last = bState[buildId].pop();
+  const chips = document.getElementById(chipsId).querySelectorAll('.chip');
+  for (let c of chips) {
+    if (c.textContent === last && c.classList.contains('used')) { c.classList.remove('used'); break; }
+  }
+  renderBuild(buildId);
+}
+function renderBuild(buildId) {
+  const el = document.getElementById(buildId);
+  const ph = document.getElementById(buildId + '-ph');
+  const words = bState[buildId] || [];
+  if (ph) ph.style.display = words.length ? 'none' : 'block';
+  el.querySelectorAll('.built-w').forEach(e => e.remove());
+  words.forEach(w => {
+    const s = document.createElement('span');
+    s.className = 'built-w'; s.textContent = w;
+    el.appendChild(s);
+  });
+}
+function resetChips(buildId, chipsId, phId) {
+  bState[buildId] = [];
+  document.getElementById(chipsId).querySelectorAll('.chip').forEach(c => c.classList.remove('used'));
+  renderBuild(buildId);
+}
+
+let speaking = false, speakBtn = null;
+const audioScripts = {
+  1: `Laura: Hey Marco, how was your week? You look exhausted. Marco: Oh man, it was rough. I had three exams in four days. Laura: Three?! How did you manage that? Marco: I honestly don't know. I studied all Sunday, went to bed at two in the morning, and woke up at six. I felt terrible on Monday. Laura: Did you pass them? Marco: I think so. The professor said the results came out yesterday, but I didn't check my email yet. I'm scared. Laura: I saw María this morning and she told me she got a B on the chemistry one. So maybe you did well too! Marco: That makes me feel better. I worked really hard — I even wrote a ten-page summary for the biology exam. Laura: Wow. Okay, forget the results — you deserved a break. Did you do anything fun at least? Marco: Ha! I watched one episode of a series on Friday night. That was my reward.`,
+  2: `Interviewer: So, tell me about your last job. What did you do there? Candidate: I worked as a junior analyst at a tech company for two years. I managed data reports and helped the team with presentations. Interviewer: Did you work independently or with a team? Candidate: Both. I collaborated with a team of five, but I also handled some projects on my own. Last year, I led a project that reduced reporting time by thirty percent. Interviewer: Impressive. Why did you leave that position? Candidate: I wanted new challenges. The company was great, but I felt I needed to grow. I decided to look for a role where I could develop more advanced skills. Interviewer: That makes sense. What was the biggest challenge you faced in that role? Candidate: Probably the first month. I didn't know the systems well and I made some mistakes. But I learned quickly and by the second month I felt much more confident.`
+};
+const audioDurations = {1: 65, 2: 70};
+let audioIntervals = {};
+
+function playAudio(n, btn) {
+  if (!window.speechSynthesis) { alert('Usa Chrome o Edge para la función de audio.'); return; }
+  if (speaking) {
+    window.speechSynthesis.cancel();
+    speaking = false;
+    if (speakBtn) speakBtn.textContent = '▶';
+    if (audioIntervals[n]) { clearInterval(audioIntervals[n]); audioIntervals[n] = null; }
+    if (n === 1 || n === 2) { document.getElementById('fill' + n).style.width = '0%'; document.getElementById('atime' + n).textContent = '0:00 / ' + fmtTime(audioDurations[n]); }
+    if (btn === speakBtn) { speakBtn = null; return; }
+  }
+  speakBtn = btn;
+  btn.textContent = '⏸';
+  speaking = true;
+  const utt = new SpeechSynthesisUtterance(audioScripts[n]);
+  utt.lang = 'en-US';
+  const speedEl = btn.closest('.audio-wrap').querySelector('.speed-btn');
+  utt.rate = parseFloat(speedEl.dataset.speed || '0.9');
+  const dur = audioDurations[n];
+  const fill = document.getElementById('fill' + n);
+  const timeEl = document.getElementById('atime' + n);
+  const start = Date.now();
+  audioIntervals[n] = setInterval(() => {
+    if (!speaking) { clearInterval(audioIntervals[n]); return; }
+    const elapsed = (Date.now() - start) / 1000;
+    const pct = Math.min((elapsed / dur) * 100, 100);
+    fill.style.width = pct + '%';
+    timeEl.textContent = fmtTime(Math.floor(elapsed)) + ' / ' + fmtTime(dur);
+  }, 400);
+  utt.onend = () => {
+    clearInterval(audioIntervals[n]);
+    fill.style.width = '100%';
+    timeEl.textContent = fmtTime(dur) + ' / ' + fmtTime(dur);
+    btn.textContent = '▶'; speaking = false; speakBtn = null;
+  };
+  utt.onerror = () => { clearInterval(audioIntervals[n]); btn.textContent = '▶'; speaking = false; speakBtn = null; };
+  window.speechSynthesis.speak(utt);
+}
+
+function fmtTime(s) { return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0'); }
+
+function cycleSpeed(btn) {
+  const speeds = [0.9, 0.7, 1.1];
+  const labels = ['1x', '0.75x', '1.25x'];
+  let idx = speeds.indexOf(parseFloat(btn.dataset.speed));
+  idx = (idx + 1) % speeds.length;
+  btn.dataset.speed = speeds[idx];
+  btn.textContent = labels[idx];
+}
+
+function seekAudio(e, n) { }
+</script>
